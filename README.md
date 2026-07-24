@@ -11,6 +11,9 @@ Detecting fraudulent credit card transactions in a severely imbalanced dataset (
 - **XGBoost (hyperparameter-tuned, final model)**: 89% precision, 84% recall, only 10 false alarms, ROC-AUC 0.978 — best result overall, tuned via GridSearchCV scoring on fraud-class F1 (not accuracy or default scoring).
 - ROC-AUC alone would have hidden real differences between models — precision, recall, and confusion matrices were essential for an honest comparison.
 
+## Feature Importance
+The tuned XGBoost model relies overwhelmingly on a single feature, `V14`, which accounts for over 60% of total feature importance — more than 10x any other feature. `V4` and `V12` are secondary contributors. Since features V1-V28 are PCA-anonymized for privacy, their real-world meaning is unknown; the finding shows the model depends on one dominant latent pattern rather than a broad combination of signals. Notably, `Amount` — the only fully interpretable feature — ranks lowest among the top 10, suggesting transaction amount alone is a weak fraud indicator in this dataset.
+
 ## Methodology
 1. Explored severe class imbalance (492 fraud / 284,807 transactions)
 2. Stratified train/test split to preserve fraud ratio in both sets
